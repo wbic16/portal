@@ -14,7 +14,7 @@
 #   1. rsyncs index.html + fonts/ to $PORTAL_REMOTE:$PORTAL_DIR (no --delete:
 #      the target may share a directory until the home is settled).
 #   2. Verifies served bytes: fetches $PORTAL_URL/index.html and
-#      $PORTAL_URL/fonts/Emise-v5.woff2 and compares SHA-256 against the
+#      $PORTAL_URL/fonts/Penny-v1.woff2 and compares SHA-256 against the
 #      local tree. Any mismatch is a hard failure.
 #
 # Notes:
@@ -37,7 +37,7 @@ echo "Deploying phext-portal at EE $EE -> $PORTAL_REMOTE:$PORTAL_DIR ($PORTAL_UR
 rsync -az index.html fonts/ "$PORTAL_REMOTE:$PORTAL_DIR/"
 
 fail=0
-for f in index.html fonts/Emise-v5.woff2; do
+for f in index.html fonts/Penny-v1.woff2; do
   local_sha=$(sha256sum "$f" | awk '{print $1}')
   served_sha=$(curl -fsS --max-time 30 "${PORTAL_URL}${f}" | sha256sum | awk '{print $1}')
   if [ "$local_sha" = "$served_sha" ]; then

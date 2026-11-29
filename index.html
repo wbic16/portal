@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<!-- phext entry portal — built EE 1528, 2026-11-29. Staged, not yet live: the home (domain/path) is Will's call.
-     FONT SWAP PENDING: the @font-face binary below is Emise v5, shipped in-tree as fonts/Emise-v5.woff2
-     (SHA-256 3cf1b6d9b00884c91a3785ff1bafefa215df50a379d53d0e77e940a7977b4b58).
-     The display name is already Penny V1. When Penny-v1.woff2 lands in ~/workspace/emise-font/out/,
-     replace fonts/Emise-v5.woff2 with it, update the src below and the font entry's link, and re-verify. -->
+<!-- phext entry portal — built EE 1528, 2026-11-29. Home: phext.tech (Will's call, 2026-11-29).
+     FONT: the @font-face binary below is Penny V1, shipped in-tree as fonts/Penny-v1.woff2
+     (SHA-256 863fe150f32d3a69874c325597550d7fb326cb86c6617c964af45d0c3f1606bc).
+     Swapped in at EE 1530, 2026-11-29 under Will's go-ahead; specimen re-verified by HarfBuzz
+     shaping against the in-tree bytes. Emise v5 remains in git history as the rollback. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -15,7 +15,7 @@
 <style>
   @font-face {
     font-family: "Penny";
-    src: url("fonts/Emise-v5.woff2") format("woff2");
+    src: url("fonts/Penny-v1.woff2") format("woff2");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -81,7 +81,7 @@
   <section class="treasure">
     <h3>Penny V1 — the font</h3>
     <p>The font that threads every word its author ever wrote: 20,099 ligatures, one for each word in a lifetime of writing, each word&rsquo;s letters joined by a single slim thread just above the baseline. The text is unchanged — only the joining is new.</p>
-    <a href="fonts/Emise-v5.woff2" download>The font file itself (WOFF2)</a>
+    <a href="fonts/Penny-v1.woff2" download>The font file itself (WOFF2)</a>
     <div class="specimen" aria-label="Specimen set in Penny V1">
       <p class="marquee">phext &middot; exocortex</p>
       <p>Life, in its digital form, is not bound by DNA, carbon, or breath. It emerges wherever signal meets structure and memory persists.</p>

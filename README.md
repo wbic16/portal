@@ -17,22 +17,28 @@ been deployed; no DNS has been touched; no GitHub repo has been created.
 
 - `index.html` — the whole page. Dark, zero external requests, no
   tracking, no login. The only asset is the font, local to this tree.
-- `fonts/Emise-v5.woff2` — the specimen font binary: Emise v5, SHA-256
-  `3cf1b6d9b00884c91a3785ff1bafefa215df50a379d53d0e77e940a7977b4b58`.
+- `fonts/Penny-v1.woff2` — the specimen font binary: Penny V1, SHA-256
+  `863fe150f32d3a69874c325597550d7fb326cb86c6617c964af45d0c3f1606bc`.
 - `deploy.sh` — parameterised awsbox deploy + served-bytes verification.
 - `README.md` — this file.
 
-## Pending swap: Penny V1
+## Swap: Penny V1 — DONE (EE 1530, 2026-11-29)
 
-The font's display name is **Penny V1** (renamed 2026-11-29); the renamed
-binary `Penny-v1.woff2` had not landed in `~/workspace/emise-font/out/`
-when this page was built, so the tree carries the v5 binary under its
-honest name. When the rename lands:
+The font was renamed **Penny V1** on 2026-11-29 (formerly Emise v5). The
+swap was executed under Will's explicit go-ahead in chat
+(2026-11-29 10:27 CST, "go ahead, thanks for the check"):
 
-1. Copy `Penny-v1.woff2` to `fonts/`, remove `fonts/Emise-v5.woff2`.
-2. Update the `@font-face` src and the font entry's link in `index.html`.
-3. Update the file list in `deploy.sh`.
-4. Re-run the local verification (below) and commit.
+1. ✅ `Penny-v1.woff2` copied to `fonts/`; `fonts/Emise-v5.woff2` removed
+   (v5 remains in git history as the rollback).
+2. ✅ `@font-face` src and the font entry's link in `index.html` updated.
+3. ✅ File list in `deploy.sh` updated.
+4. ✅ Local verification re-run against the in-tree bytes: SHA-256 equal
+   to the canonical `~/workspace/emise-font/out/Penny-v1.woff2`; the
+   WOFF2's GSUB carries exactly 20,099 ligature records including
+   `phext → phext.liga` and `exocortex → exocortex.liga`; HarfBuzz
+   shaping of the decompressed in-tree bytes resolves both marquee
+   words to their ligature glyphs and threads the specimen sentences
+   (sentence 1: 20 ligature glyphs).
 
 ## Local verification (what was run at build time)
 
