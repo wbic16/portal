@@ -1,12 +1,17 @@
 #!/usr/bin/env bash
-# phext-portal deploy — STAGED, not run. The portal's home (domain/path) is
-# Will's decision; this script is parameterised by that decision.
+# phext-portal deploy — the file-staging leg. Home (Will's decision,
+# 2026-11-29): the root of phext.tech, served statically from
+# /sites/web/phext.tech/portal/ by two exact-match nginx locations
+# (snippet of record: nginx/phext.tech-portal.locations.conf). This
+# script stages the files and verifies served bytes; activating the
+# vhost locations is Will's sudo leg (see README "Go-live").
+#
+# For phext.tech:
+#   PORTAL_DIR=/sites/web/phext.tech/portal PORTAL_URL=https://phext.tech/ ./deploy.sh
 #
 # Required environment:
 #   PORTAL_DIR   remote directory on the target host that will hold the site
-#                (e.g. /sites/web/<host>/ once the home is named)
-#   PORTAL_URL   public base URL the site will answer at
-#                (e.g. https://<host>/ or https://<host>/<path>/)
+#   PORTAL_URL   public base URL the site will answer at (trailing slash)
 # Optional:
 #   PORTAL_REMOTE  ssh target (default: wbic16@100.78.221.38 — awsbox, tailnet)
 #

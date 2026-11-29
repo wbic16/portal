@@ -9,9 +9,15 @@ portal for phext with high-payoff treasures, like Emise v5 - now Penny V1"*.
 
 ## State
 
-**Built and verified locally at EE 1528 (2026-11-29). NOT LIVE.** The
-portal's home (domain/path) is Will's decision, pending. Nothing here has
-been deployed; no DNS has been touched; no GitHub repo has been created.
+**Built EE 1528; go-live executed EE 1531 (2026-11-29).** Home, per
+Will's decision: **the root of phext.tech** — "make it the front door".
+The page and font are staged on awsbox at `/sites/web/phext.tech/portal/`
+and the vhost change is validated and packaged; the one remaining step
+is Will's sudo leg on awsbox (install the vhost locations + reload —
+see "Go-live" below). Until he runs it, https://phext.tech/ still serves
+the editor shell. No DNS was touched (phext.tech already points at
+awsbox); no GitHub repo has been created for this repo yet (follow-up,
+noted in the EE 1531 deploy report).
 
 ## Tree
 
@@ -51,19 +57,39 @@ swap was executed under Will's explicit go-ahead in chat
 - Structure: parsed the HTML — six treasure entries, one `@font-face`,
   zero external resource references (anchors to the treasures aside).
 
-## Go-live, once Will names the home
+## Go-live at phext.tech (EE 1531) — how it works
 
-1. Decide the home (domain or path on an existing domain).
-2. If a new subdomain: Will updates DNS (his standing flow — assume the
-   record is handled once he names it).
-3. Bump the EE stamp in `index.html` to the deployment epoch; commit.
-4. On awsbox: create the site directory and any server config the home
-   needs (the sudo leg is Will's — awsbox grants wbic16 no passwordless
-   sudo). Pre-stage and validate config before install, per the awsbox
-   publishing discipline.
-5. Run `PORTAL_DIR=<dir> PORTAL_URL=<base-url> ./deploy.sh` — it copies
-   the tree and verifies served bytes by SHA-256 for every file.
-6. Read back the live page from outside: 200, specimen rendering in
-   Penny V1, all six treasures present.
-7. Register the landing (tasks.phext / artifacts.phext) per house
-   discipline.
+phext.tech is served by nginx on awsbox proxying to the phext-edit
+service (127.0.0.1:8080) — the editor, the phext pages, and the SSO
+broker surface (issuer https://edit.phext.io, endpoints under
+/oauth/* and /api/auth/). The portal changes exactly two routes via
+two exact-match nginx locations in the phext.tech vhost, inserted
+before the catch-all `location /`:
+
+- `location = /` → serves `index.html` statically from
+  `/sites/web/phext.tech/portal/`
+- `location = /fonts/Penny-v1.woff2` → serves the specimen font
+
+Snippet of record: `nginx/phext.tech-portal.locations.conf` in this
+repo. Everything else — editor, SSO, APIs, /kgoat/, ACME — keeps its
+existing route. One page fix rode along: the Phext Notepad treasure
+now links to `https://phext.tech/choose-your-own-adventure/` (the
+editor's home phext), because edit.phext.io 301-redirects to
+phext.tech — the old link would have looped back to the portal itself.
+
+Steps:
+
+1. ✅ EE stamp bumped to the deployment epoch (EE 1531); committed.
+2. ✅ Files staged: `PORTAL_DIR=/sites/web/phext.tech/portal
+   PORTAL_URL=https://phext.tech/ ./deploy.sh` (rsync leg; its
+   served-bytes check passes only after step 3 activates the routes).
+3. ⏳ **Will's sudo leg** (packaged on awsbox in `~/portal-stage/`):
+   back up the vhost, install `phext.tech.vhost.new`, `nginx -t`,
+   reload. Rollback block sits beside it in the same package.
+4. After the reload: outside read-back from aletheia-core — portal
+   bytes + font hash match the repo, specimen shapes against the
+   served font, and every preserved route re-probed against its
+   pre-deploy baseline.
+5. ✅/⏳ Register the landing (tasks.phext / artifacts.phext) per house
+   discipline — done at staging time with the pending-sudo state
+   recorded; the live flip is verified in the deploy report.
