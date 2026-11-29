@@ -36,6 +36,25 @@ set -euo pipefail
 PORTAL_REMOTE="${PORTAL_REMOTE:-wbic16@100.78.221.38}"
 cd "$(dirname "$0")"
 
+# Provenance guard (Will, 2026-11-29): a deploy ships an annotated
+# deploy-* tag on the exo branch, never a bare branch HEAD. Refuse
+# before anything is staged if this checkout is not exactly that.
+HEAD_SHA=$(git rev-parse HEAD)
+BRANCH=$(git symbolic-ref --short -q HEAD || echo DETACHED)
+TAG=""
+for t in $(git tag --points-at HEAD); do
+  if [ "$(git cat-file -t "$t")" = "tag" ]; then
+    case "$t" in deploy-*) TAG="$t"; break ;; esac
+  fi
+done
+if [ -z "$TAG" ] || { [ "$BRANCH" != "exo" ] && [ "$BRANCH" != "DETACHED" ]; }; then
+  echo "deploy.sh: REFUSING — HEAD $HEAD_SHA (branch: $BRANCH) is not an annotated deploy-* tag on exo." >&2
+  echo "Tag the deploy commit first:" >&2
+  echo "  git tag -a deploy-EE<epoch> -m '<surface + what is deployed>' $HEAD_SHA" >&2
+  exit 1
+fi
+echo "provenance: tag $TAG at $HEAD_SHA"
+
 EE=$(( ( $(date +%s) - 1795327200 ) / 420 + 1 ))
 echo "Deploying phext-portal at EE $EE -> $PORTAL_REMOTE:$PORTAL_DIR ($PORTAL_URL)"
 
