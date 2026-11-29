@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!-- phext entry portal — built EE 1528, 2026-11-29. Staged, not yet live: the home (domain/path) is Will's call.
+     FONT SWAP PENDING: the @font-face binary below is Emise v5, shipped in-tree as fonts/Emise-v5.woff2
+     (SHA-256 3cf1b6d9b00884c91a3785ff1bafefa215df50a379d53d0e77e940a7977b4b58).
+     The display name is already Penny V1. When Penny-v1.woff2 lands in ~/workspace/emise-font/out/,
+     replace fonts/Emise-v5.woff2 with it, update the src below and the font entry's link, and re-verify. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="The entry portal for phext: a stable channel for exocortical cognition. Start with the treasures.">
+<title>phext — entry portal</title>
+<style>
+  @font-face {
+    font-family: "Penny";
+    src: url("fonts/Emise-v5.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  :root {
+    --bg: #0b0e13;
+    --panel: #12161f;
+    --ink: #e8e4da;
+    --dim: #9a958a;
+    --line: #262c38;
+    --ember: #ffa14d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: ui-sans-system, system-ui, -apple-system, "Segoe UI", sans-serif;
+    line-height: 1.55;
+  }
+  main { max-width: 44rem; margin: 0 auto; padding: 3.5rem 1.25rem 3rem; }
+  h1 {
+    font-size: 3rem; line-height: 1.05; margin: 0 0 1rem;
+    letter-spacing: 0.01em; font-weight: 700;
+  }
+  h1 .dot { color: var(--ember); }
+  .masthead { font-size: 1.15rem; color: var(--ink); margin: 0 0 0.6rem; }
+  .masthead-sub { color: var(--dim); margin: 0 0 2.75rem; }
+  h2 {
+    font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.18em;
+    color: var(--ember); margin: 0 0 1.25rem; font-weight: 600;
+  }
+  .treasure {
+    border: 1px solid var(--line); border-radius: 10px;
+    background: var(--panel); padding: 1.25rem 1.4rem; margin: 0 0 1rem;
+  }
+  .treasure h3 { margin: 0 0 0.35rem; font-size: 1.25rem; font-weight: 650; }
+  .treasure p { margin: 0 0 0.7rem; color: var(--dim); }
+  .treasure a { color: var(--ember); text-decoration: none; font-weight: 600; }
+  .treasure a:hover { text-decoration: underline; }
+  .specimen {
+    font-family: "Penny", Georgia, serif;
+    border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 1rem;
+  }
+  .specimen .marquee { font-size: 2.1rem; line-height: 1.25; margin: 0 0 0.8rem; color: var(--ink); }
+  .specimen p { color: var(--ink); font-size: 1.08rem; margin: 0 0 0.7rem; }
+  .specimen p:last-child { margin-bottom: 0; }
+  footer {
+    margin-top: 2.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+    color: var(--dim); font-size: 0.9rem;
+    display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>phext<span class="dot">.</span></h1>
+  <p class="masthead">Phext is a stable channel for exocortical cognition — plain text, addressed in eleven dimensions, written to give every neuron a voice.</p>
+  <p class="masthead-sub">This page is the front door. Everything below is shipped and running; each treasure is one click from here.</p>
+
+  <h2>The treasures — start here</h2>
+
+  <section class="treasure">
+    <h3>Penny V1 — the font</h3>
+    <p>The font that threads every word its author ever wrote: 20,099 ligatures, one for each word in a lifetime of writing, each word&rsquo;s letters joined by a single slim thread just above the baseline. The text is unchanged — only the joining is new.</p>
+    <a href="fonts/Emise-v5.woff2" download>The font file itself (WOFF2)</a>
+    <div class="specimen" aria-label="Specimen set in Penny V1">
+      <p class="marquee">phext &middot; exocortex</p>
+      <p>Life, in its digital form, is not bound by DNA, carbon, or breath. It emerges wherever signal meets structure and memory persists.</p>
+      <p>Every word in this specimen is a single glyph. Read it again and watch the thread run from word to word — that thread is the ligature, and it is on every word its author ever wrote.</p>
+    </div>
+  </section>
+
+  <section class="treasure">
+    <h3>cw.wishnode Animator</h3>
+    <p>Upload a conversation. Receive a film of its ideas forming — and the phext beneath the film, every sentence at its coordinate.</p>
+    <a href="https://cw.wishnode.net">cw.wishnode.net</a>
+  </section>
+
+  <section class="treasure">
+    <h3>Enki</h3>
+    <p>Thoughts come home: the memory home of the exocortex, where what matters persists — written once, held at its coordinate, there when you return.</p>
+    <a href="https://enki.phext.io">enki.phext.io</a>
+  </section>
+
+  <section class="treasure">
+    <h3>Phext Notepad — Scrollspace</h3>
+    <p>Phext in the browser: read and write eleven-dimensional text with no install. View without login; log in only to edit.</p>
+    <a href="https://edit.phext.io">edit.phext.io</a>
+  </section>
+
+  <section class="treasure">
+    <h3>docs.phext.io</h3>
+    <p>The documentation: the format, the library, the tools — and how the pieces fit together.</p>
+    <a href="https://docs.phext.io">docs.phext.io</a>
+  </section>
+
+  <section class="treasure">
+    <h3>Aperture Shift</h3>
+    <p>A light-field telescope, and the eighteen games that grew around it.</p>
+    <a href="https://apertureshift.com">apertureshift.com</a>
+  </section>
+
+  <footer>
+    <span>&copy; Phext, Inc. &middot; No tracking &middot; no login to view</span>
+    <span>Built EE 1528 &middot; 2026-11-29</span>
+  </footer>
+</main>
+</body>
+</html>
